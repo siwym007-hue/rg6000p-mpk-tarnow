@@ -1,4 +1,4 @@
-R&G 6000P SIMULATOR – WERSJA 0.9
+R&G 6000P SIMULATOR – WERSJA 1.0 (WERSJA ROBOCZA)
 MPK TARNÓW – pakiet do publikacji przez HTTPS (np. GitHub Pages)
 
 ZAWARTOŚĆ PAKIETU
@@ -6,16 +6,17 @@ ZAWARTOŚĆ PAKIETU
 - default-config.json – główna konfiguracja przekazana do projektu (19 linii, 368 przystanków i 10 komunikatów dodatkowych)
 - manifest.webmanifest – ustawienia instalacji strony jako aplikacji PWA
 
-NOWOŚCI W WERSJI 0.9
-- Ekran kierowcy pojawia się po zatwierdzeniu wyboru linii i kierunku.
-- GPS można włączyć jeszcze przed rozpoczęciem kursu. Przed startem nie działają zapowiedzi ani obsługa przystanków.
-- Przycisk „Rozpocznij kurs” znajduje się po lewej stronie, a GPS po prawej. Po starcie przycisk startu jest nieaktywny.
-- Usunięto przycisk „Menu” z ekranu kursu.
-- Kierunek wyświetlany na ekranie jest oddzielony od tekstu zapowiedzi głosowej linii i kierunku.
-- Można skonfigurować automatyczną zmianę kierunku po opuszczeniu strefy wybranego przystanku.
-- Można tworzyć linie z jednym kierunkiem, np. trasy okrężne.
-- Tryb administratora jest domyślnie zablokowany i wymaga logowania. Po wylogowaniu lub ponownym uruchomieniu aplikacji edycja jest ponownie zablokowana.
-- Zachowano męski preferowany głos polskiego syntezatora mowy, zapowiedzi przystanków, komunikaty końcowe, GPS i komunikaty dodatkowe.
+ZMIANY W WERSJI 1.0
+- Na ekranie startowym dodano podpis „Autor: Mateusz Siwy”.
+- Na ekranie kursu numer linii pozostaje po lewej, a sam kierunek jest wyśrodkowany.
+- Pola zapowiedzi głosowej linii i kierunku znajdują się wewnątrz ustawień każdego kierunku.
+- Dodano przycisk odsłuchu zapowiedzi linii i kierunku podczas konfiguracji.
+- Automatyczna zmiana po opuszczeniu wybranego przystanku zmienia wyłącznie tekst kierunku. Nie przełącza trasy ani kolejności przystanków.
+- Dodano opcję komunikatów zewnętrznych po otwarciu drzwi. Opcja jest domyślnie włączona i można ją wyłączyć w ustawieniach.
+- Zachowano bazę linii, przystanków i komunikatów dodatkowych.
+
+WAŻNE – GŁOS SYNTEZATORA
+W tej wersji podgląd zapowiedzi i komunikaty nadal korzystają z syntezatora dostępnego w przeglądarce. Nie jest to jeszcze własny, dołączony do aplikacji model głosu. Wymaga to dołączenia polskiego modelu męskiego TTS oraz silnika WASM; ten element pozostaje do wdrożenia i przetestowania.
 
 PIERWSZE URUCHOMIENIE
 1. Rozpakuj całe archiwum ZIP.
@@ -24,21 +25,18 @@ PIERWSZE URUCHOMIENIE
 4. Otwórz opublikowany adres HTTPS w Chrome na telefonie.
 5. Przy pierwszym uruchomieniu aplikacja pobierze default-config.json i zapisze konfigurację lokalnie w pamięci przeglądarki.
 
-WAŻNE: nie usuwaj ani nie zmieniaj nazwy default-config.json. Bez tego pliku pierwsze uruchomienie nie załaduje przygotowanej konfiguracji. Jeśli przeglądarka ma już dane wersji 0.9, zachowa lokalne zmiany zamiast nadpisywać je plikiem domyślnym.
+WAŻNE: nie usuwaj ani nie zmieniaj nazwy default-config.json. Jeśli przeglądarka ma już dane wersji 0.9, zachowa lokalne zmiany zamiast nadpisywać je plikiem domyślnym.
 
 ADMINISTRATOR I BEZPIECZEŃSTWO
 - Wejdź w Ustawienia → Zaloguj administratora.
-- Hasło administratora to hasło ustalone podczas prac nad projektem.
 - Po zalogowaniu pojawią się opcje edycji linii, przystanków i komunikatów.
 - Wyloguj administratora po zakończeniu zmian.
-- Zablokuj konfigurację na urządzeniu, jeśli chcesz używać go w trybie użytkownika.
-- Uwaga techniczna: jest to aplikacja statyczna działająca w przeglądarce. Hasło jest sprawdzane po stronie kodu aplikacji, więc nie stanowi zabezpieczenia serwerowego przed osobą, która ma dostęp do plików źródłowych lub narzędzi deweloperskich. Nie traktuj go jako ochrony danych poufnych.
+- Uwaga: jest to aplikacja statyczna. Hasło jest sprawdzane po stronie kodu i nie stanowi zabezpieczenia serwerowego.
 
 GPS NA ANDROIDZIE
 - Włącz lokalizację systemową.
 - W Chrome dla opublikowanej strony ustaw uprawnienie Lokalizacja na Zezwalaj.
 - GPS wymaga HTTPS lub localhost. Nie uruchamiaj pliku HTML bezpośrednio z menedżera plików.
-- Działanie lokalizacji w tle po zablokowaniu ekranu zależy od ograniczeń Androida i przeglądarki.
 
 DANE
-Konfiguracja oraz zmiany wprowadzone przez administratora są zapisywane lokalnie w pamięci przeglądarki na danym urządzeniu. Eksportuj kopię konfiguracji przed większymi zmianami. GitHub Pages nie synchronizuje automatycznie danych pomiędzy urządzeniami.
+Konfiguracja i zmiany administratora są zapisywane lokalnie w pamięci przeglądarki na danym urządzeniu. Eksportuj kopię konfiguracji przed większymi zmianami.
