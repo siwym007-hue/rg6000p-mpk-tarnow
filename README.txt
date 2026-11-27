@@ -1,46 +1,44 @@
-R&G 6000P SIMULATOR – WERSJA 0.8
-MPK TARNÓW – pakiet przygotowany do publikacji przez HTTPS (GitHub Pages)
+R&G 6000P SIMULATOR – WERSJA 0.9
+MPK TARNÓW – pakiet do publikacji przez HTTPS (np. GitHub Pages)
 
-CO ZMIENIA WERSJA 0.8
-- Dodano automatyczne zapowiedzi przystanku końcowego.
-- Dodano możliwość tworzenia dowolnej liczby kierunków (minimum dwa) dla jednej linii.
-- Dodano automatyczne przejście do następnego przystanku po opuszczeniu strefy bez zaliczenia.
-- Zaliczenie nadal wymaga otwarcia drzwi i naciśnięcia przycisku „ZALICZ PRZYSTANEK”.
-- Zachowano uruchamianie przez HTTPS i obsługę GPS.
+ZAWARTOŚĆ PAKIETU
+- index.html – aplikacja sterownika
+- default-config.json – główna konfiguracja przekazana do projektu (19 linii, 368 przystanków i 10 komunikatów dodatkowych)
+- manifest.webmanifest – ustawienia instalacji strony jako aplikacji PWA
 
-JAK OPUBLIKOWAĆ APLIKACJĘ NA GITHUB PAGES
-Potrzebne jest konto GitHub. Publikacja jest bezpłatna dla publicznego repozytorium.
+NOWOŚCI W WERSJI 0.9
+- Ekran kierowcy pojawia się po zatwierdzeniu wyboru linii i kierunku.
+- GPS można włączyć jeszcze przed rozpoczęciem kursu. Przed startem nie działają zapowiedzi ani obsługa przystanków.
+- Przycisk „Rozpocznij kurs” znajduje się po lewej stronie, a GPS po prawej. Po starcie przycisk startu jest nieaktywny.
+- Usunięto przycisk „Menu” z ekranu kursu.
+- Kierunek wyświetlany na ekranie jest oddzielony od tekstu zapowiedzi głosowej linii i kierunku.
+- Można skonfigurować automatyczną zmianę kierunku po opuszczeniu strefy wybranego przystanku.
+- Można tworzyć linie z jednym kierunkiem, np. trasy okrężne.
+- Tryb administratora jest domyślnie zablokowany i wymaga logowania. Po wylogowaniu lub ponownym uruchomieniu aplikacji edycja jest ponownie zablokowana.
+- Zachowano męski preferowany głos polskiego syntezatora mowy, zapowiedzi przystanków, komunikaty końcowe, GPS i komunikaty dodatkowe.
 
-1. Na komputerze rozpakuj ZIP. Wejdź do folderu rg6000p_v08.
-2. Zaloguj się na https://github.com i utwórz nowe repozytorium (New repository).
-3. Nazwij je np. rg6000p-mpk-tarnow. Wybierz Public i utwórz repozytorium.
-4. W repozytorium wybierz Add file → Upload files.
-5. Przeciągnij do okna pliki z folderu rg6000p_v08: index.html, manifest.webmanifest i README.txt. Ważne: index.html ma znajdować się bezpośrednio w głównym katalogu repozytorium, a nie w dodatkowym folderze.
-6. Zatwierdź przyciskiem Commit changes.
-7. Wejdź w Settings → Pages. W sekcji Build and deployment wybierz Deploy from a branch.
-8. Jako Branch wybierz main, a folder /(root), następnie Save.
-9. Poczekaj, aż GitHub opublikuje stronę. Adres będzie miał postać https://TWOJ_LOGIN.github.io/rg6000p-mpk-tarnow/ .
-10. Otwórz ten adres w Chrome na telefonie. Wejdź w Ustawienia aplikacji → „Poproś o dostęp i sprawdź GPS” i zezwól na lokalizację.
+PIERWSZE URUCHOMIENIE
+1. Rozpakuj całe archiwum ZIP.
+2. Prześlij wszystkie pliki z tego folderu do głównego katalogu repozytorium GitHub (index.html i default-config.json muszą leżeć obok siebie).
+3. W GitHub wybierz Settings → Pages → Deploy from a branch → main → /(root) → Save.
+4. Otwórz opublikowany adres HTTPS w Chrome na telefonie.
+5. Przy pierwszym uruchomieniu aplikacja pobierze default-config.json i zapisze konfigurację lokalnie w pamięci przeglądarki.
 
-WAŻNE – GPS NA ANDROIDZIE
-- Włącz lokalizację w ustawieniach telefonu.
-- W Chrome, dla opublikowanej strony, ustaw uprawnienie Lokalizacja na Zezwalaj.
-- Przy pierwszym teście najlepiej stać na zewnątrz lub przy oknie i odczekać kilkanaście–kilkadziesiąt sekund.
-- W ustawieniach Androida można sprawdzić: Aplikacje → Chrome → Uprawnienia → Lokalizacja.
-- Jeśli strona była już wcześniej blokowana, otwórz informacje o witrynie przy pasku adresu Chrome i zmień Lokalizację na Zezwalaj.
-- Nie uruchamiaj index.html z menedżera plików. Korzystaj z adresu https://...github.io/...
+WAŻNE: nie usuwaj ani nie zmieniaj nazwy default-config.json. Bez tego pliku pierwsze uruchomienie nie załaduje przygotowanej konfiguracji. Jeśli przeglądarka ma już dane wersji 0.9, zachowa lokalne zmiany zamiast nadpisywać je plikiem domyślnym.
 
-DANE I PRYWATNOŚĆ
-Konfiguracja linii i przystanków jest zapisywana w pamięci przeglądarki na danym urządzeniu i w danym profilu Chrome. Po publikacji na HTTPS dane z poprzedniego uruchomienia przez content:// nie przeniosą się automatycznie – użyj eksportu/importu konfiguracji, jeśli masz przygotowaną bazę.
-Repozytorium GitHub będzie publiczne, więc opublikowane w nim pliki aplikacji będą widoczne dla innych. Dane wpisywane podczas korzystania z aplikacji nie są automatycznie wysyłane do GitHub; pozostają w pamięci lokalnej przeglądarki. Nie umieszczaj w repozytorium prywatnych danych.
+ADMINISTRATOR I BEZPIECZEŃSTWO
+- Wejdź w Ustawienia → Zaloguj administratora.
+- Hasło administratora to hasło ustalone podczas prac nad projektem.
+- Po zalogowaniu pojawią się opcje edycji linii, przystanków i komunikatów.
+- Wyloguj administratora po zakończeniu zmian.
+- Zablokuj konfigurację na urządzeniu, jeśli chcesz używać go w trybie użytkownika.
+- Uwaga techniczna: jest to aplikacja statyczna działająca w przeglądarce. Hasło jest sprawdzane po stronie kodu aplikacji, więc nie stanowi zabezpieczenia serwerowego przed osobą, która ma dostęp do plików źródłowych lub narzędzi deweloperskich. Nie traktuj go jako ochrony danych poufnych.
 
-OGRANICZENIA
-To nadal aplikacja przeglądarkowa, a nie natywny APK. HTTPS umożliwia przeglądarce poproszenie o lokalizację, ale nie gwarantuje działania GPS w tle po zablokowaniu ekranu. Do niezawodnego śledzenia w tle potrzebna będzie natywna aplikacja Android z usługą lokalizacji na pierwszym planie.
+GPS NA ANDROIDZIE
+- Włącz lokalizację systemową.
+- W Chrome dla opublikowanej strony ustaw uprawnienie Lokalizacja na Zezwalaj.
+- GPS wymaga HTTPS lub localhost. Nie uruchamiaj pliku HTML bezpośrednio z menedżera plików.
+- Działanie lokalizacji w tle po zablokowaniu ekranu zależy od ograniczeń Androida i przeglądarki.
 
-
-ZMIANY WERSJI 0.8
-- Ostatni przystanek każdego kierunku jest automatycznie traktowany jako przystanek końcowy.
-- Zapowiedź przed strefą: „Następny przystanek” → nazwa przystanku → (dla ostatniego przystanku) „Przystanek końcowy”.
-- Po wjeździe w strefę końcową: nazwa przystanku → komunikat o opuszczeniu pojazdu i podziękowanie MPK Tarnów.
-- Linia obsługuje dowolną liczbę kierunków (minimum dwa); w edycji linii dostępny jest przycisk „Dodaj kierunek”.
-- Wyjazd ze strefy bez zaliczenia przystanku automatycznie przesuwa trasę na następny przystanek. Zaliczenie nadal wymaga otwarcia drzwi i naciśnięcia przycisku „ZALICZ PRZYSTANEK”.
+DANE
+Konfiguracja oraz zmiany wprowadzone przez administratora są zapisywane lokalnie w pamięci przeglądarki na danym urządzeniu. Eksportuj kopię konfiguracji przed większymi zmianami. GitHub Pages nie synchronizuje automatycznie danych pomiędzy urządzeniami.
