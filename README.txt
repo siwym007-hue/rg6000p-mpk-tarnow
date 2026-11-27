@@ -1,4 +1,4 @@
-R&G 6000P SIMULATOR – WERSJA 1.1 (WERSJA TESTOWA)
+R&G 6000P SIMULATOR – WERSJA 1.2 (WERSJA TESTOWA)
 MPK TARNÓW – pakiet do publikacji przez HTTPS (np. GitHub Pages)
 
 ZAWARTOŚĆ PAKIETU
@@ -6,56 +6,52 @@ ZAWARTOŚĆ PAKIETU
 - default-config.json – główna konfiguracja przekazana do projektu (19 linii, 368 przystanków i 10 komunikatów dodatkowych)
 - manifest.webmanifest – ustawienia instalacji strony jako aplikacji PWA
 
-ZMIANY W WERSJI 1.0
-- Na ekranie startowym dodano podpis „Autor: Mateusz Siwy”.
-- Na ekranie kursu numer linii pozostaje po lewej, a sam kierunek jest wyśrodkowany.
-- Pola zapowiedzi głosowej linii i kierunku znajdują się wewnątrz ustawień każdego kierunku.
-- Dodano przycisk odsłuchu zapowiedzi linii i kierunku podczas konfiguracji.
-- Automatyczna zmiana po opuszczeniu wybranego przystanku zmienia wyłącznie tekst kierunku. Nie przełącza trasy ani kolejności przystanków.
-- Dodano opcję komunikatów zewnętrznych po otwarciu drzwi. Opcja jest domyślnie włączona i można ją wyłączyć w ustawieniach.
-- Zachowano bazę linii, przystanków i komunikatów dodatkowych.
+ZMIANY W WERSJI 1.2
+- Na ekranie startowym podpis zmieniono na „Twórca: Mateusz Siwy”.
+- Poprawiono mechanizm zmiany kierunku po opuszczeniu przystanku. Aplikacja nie przełącza wariantu trasy ani kolejności przystanków.
+- Zmiana kierunku jest wykonywana na podstawie ID przystanku z bieżącej trasy, a nie tylko nazwy.
+- Lista przystanków wyzwalających zmianę jest ograniczona do przystanków wpisanych w trasę danego kierunku. Lista aktualizuje się podczas edycji trasy.
+- Przy zapisie aplikacja sprawdza, czy wybrany przystanek należy do trasy i ma współrzędne GPS.
+- Po ręcznym zaliczeniu przystanku aplikacja czeka na rzeczywiste opuszczenie jego strefy. Dopiero wtedy przechodzi do następnego przystanku i stosuje zmianę kierunku.
+- Po opuszczeniu strefy bez ręcznego zaliczenia aplikacja również przechodzi do następnego przystanku i stosuje zmianę kierunku, jeśli skonfigurowano taki przystanek.
+- Tekst zmienionego kierunku jest używany również w zapowiedzi linii/kierunku oraz w komunikacie zewnętrznym po otwarciu drzwi.
+- Zachowano automatyczne zakończenie kursu po zaliczeniu ostatniego przystanku albo opuszczeniu jego strefy.
+- Zachowano zapis danych w IndexedDB i migrację starszego zapisu localStorage.
+
+JAK USTAWIĆ ZMIANĘ KIERUNKU
+1. Zaloguj się jako administrator i otwórz edycję odpowiedniej linii.
+2. W polu „Przystanki kierunku” pozostaw pełną kolejność przystanków.
+3. W polu „Przystanek, po którego opuszczeniu zmieni się sam kierunek” wybierz przystanek z tej trasy. Lista zawiera wyłącznie przystanki rozpoznane w polu trasy.
+4. W polu „Nowy tekst kierunku po opuszczeniu przystanku” wpisz nowy napis, np. „Pułaskiego”.
+5. Zapisz linię. Przystanek wyzwalający musi mieć współrzędne GPS.
+6. Podczas kursu GPS musi być aktywny. Po wyjechaniu poza promień strefy wskazanego przystanku aplikacja zmieni kierunek i przejdzie do kolejnego przystanku tej samej trasy.
+
+PRZYKŁAD
+Jeśli w linii 5 ustawisz „Nowodąbrowska - Świerkowa” jako przystanek wyzwalający, a nowy tekst kierunku wpiszesz „Pułaskiego”, to po wyjechaniu poza strefę tego przystanku na ekranie pojawi się „Pułaskiego”. Następnym przystankiem pozostanie „Wiśniowa”, zgodnie z kolejnością trasy.
 
 WAŻNE – GŁOS SYNTEZATORA
-W tej wersji podgląd zapowiedzi i komunikaty nadal korzystają z syntezatora dostępnego w przeglądarce. Nie jest to jeszcze własny, dołączony do aplikacji model głosu. Wymaga to dołączenia polskiego modelu męskiego TTS oraz silnika WASM; ten element pozostaje do wdrożenia i przetestowania.
+Zapowiedzi nadal korzystają z syntezatora mowy dostępnego w przeglądarce. Oznacza to, że głos może różnić się między komputerem a telefonem. Własny, wbudowany polski model męskiego głosu nie jest jeszcze dołączony. Do jego wdrożenia potrzebny jest model TTS oraz przeglądarkowy silnik wykonawczy; nie należy traktować tego elementu jako naprawionego w wersji 1.2.
 
-PIERWSZE URUCHOMIENIE
+PIERWSZE URUCHOMIENIE I PUBLIKACJA
 1. Rozpakuj całe archiwum ZIP.
-2. Prześlij wszystkie pliki z tego folderu do głównego katalogu repozytorium GitHub (index.html i default-config.json muszą leżeć obok siebie).
+2. Prześlij wszystkie pliki z folderu rg6000p_v12 do głównego katalogu repozytorium GitHub. Pliki index.html i default-config.json muszą leżeć obok siebie.
 3. W GitHub wybierz Settings → Pages → Deploy from a branch → main → /(root) → Save.
 4. Otwórz opublikowany adres HTTPS w Chrome na telefonie.
 5. Przy pierwszym uruchomieniu aplikacja pobierze default-config.json i zapisze konfigurację lokalnie w pamięci przeglądarki.
 
-WAŻNE: nie usuwaj ani nie zmieniaj nazwy default-config.json. Jeśli przeglądarka ma już dane wersji 0.9, zachowa lokalne zmiany zamiast nadpisywać je plikiem domyślnym.
+WAŻNE: nie usuwaj ani nie zmieniaj nazwy default-config.json. Jeśli przeglądarka ma już zapisane dane z wcześniejszej wersji, aplikacja zachowa lokalną konfigurację zamiast nadpisywać ją plikiem domyślnym.
 
 ADMINISTRATOR I BEZPIECZEŃSTWO
 - Wejdź w Ustawienia → Zaloguj administratora.
 - Po zalogowaniu pojawią się opcje edycji linii, przystanków i komunikatów.
 - Wyloguj administratora po zakończeniu zmian.
-- Uwaga: jest to aplikacja statyczna. Hasło jest sprawdzane po stronie kodu i nie stanowi zabezpieczenia serwerowego.
+- Jest to aplikacja statyczna. Hasło jest sprawdzane po stronie kodu i nie stanowi zabezpieczenia serwerowego.
 
 GPS NA ANDROIDZIE
 - Włącz lokalizację systemową.
 - W Chrome dla opublikowanej strony ustaw uprawnienie Lokalizacja na Zezwalaj.
 - GPS wymaga HTTPS lub localhost. Nie uruchamiaj pliku HTML bezpośrednio z menedżera plików.
+- Aby zmiana kierunku i automatyczne przejście między przystankami działały, przystanki muszą mieć współrzędne GPS.
 
 DANE
-Konfiguracja i zmiany administratora są zapisywane lokalnie w pamięci przeglądarki na danym urządzeniu. Eksportuj kopię konfiguracji przed większymi zmianami.
-
-
-WERSJA 1.1 – POPRAWKI
-- Zmiana samego tekstu kierunku po opuszczeniu skonfigurowanego przystanku; kolejność przystanków na trasie nie jest przełączana.
-- Automatyczne zakończenie kursu po zaliczeniu przystanku końcowego albo opuszczeniu jego strefy GPS.
-- Zapis danych w IndexedDB (większa pojemność niż localStorage), z migracją starszych danych.
-- Limit pojedynczego dodatkowego nagrania zwiększony do 8 MB.
-
-Uwaga: pamięć IndexedDB jest przypisana do adresu witryny i przeglądarki. Po zmianie domeny GitHub Pages lub wyczyszczeniu danych witryny dane mogą wymagać ponownego importu kopii konfiguracji.
-
-ZMIANY W WERSJI 1.1
-- Poprawiono obsługę zmiany kierunku: po opuszczeniu skonfigurowanej strefy zmienia się wyłącznie etykieta kierunku; wybrana trasa i indeks kierunku pozostają bez zmian.
-- Po ręcznym zaliczeniu przystanku zmiany kierunku aplikacja czeka na rzeczywiste opuszczenie jego strefy GPS, a następnie aktualizuje kierunek.
-- Po zaliczeniu ostatniego przystanku kurs kończy się automatycznie i aplikacja wraca do menu. Tak samo dzieje się po opuszczeniu strefy ostatniego przystanku bez ręcznego zaliczenia.
-- Zapis danych przeniesiono do IndexedDB, co usuwa limit pojemności localStorage dla dużej konfiguracji. Starszy zapis localStorage jest migrowany przy uruchomieniu.
-- Pojedynczy dodatkowy plik audio może mieć do 8 MB.
-
-PAMIĘĆ DANYCH
-Dane są przechowywane w pamięci witryny (IndexedDB) na danym urządzeniu i w danej przeglądarce. Nie czyść danych witryny, jeśli chcesz zachować konfigurację. Regularnie eksportuj kopię konfiguracji w ustawieniach administratora.
+Konfiguracja i zmiany administratora są zapisywane lokalnie w IndexedDB na danym urządzeniu i w danej przeglądarce. Dane nie synchronizują się automatycznie między komputerem a telefonem. Eksportuj kopię konfiguracji przed większymi zmianami.
