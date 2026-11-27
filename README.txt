@@ -1,4 +1,4 @@
-R&G 6000P SIMULATOR – WERSJA 1.0 (WERSJA ROBOCZA)
+R&G 6000P SIMULATOR – WERSJA 1.1 (WERSJA TESTOWA)
 MPK TARNÓW – pakiet do publikacji przez HTTPS (np. GitHub Pages)
 
 ZAWARTOŚĆ PAKIETU
@@ -40,3 +40,22 @@ GPS NA ANDROIDZIE
 
 DANE
 Konfiguracja i zmiany administratora są zapisywane lokalnie w pamięci przeglądarki na danym urządzeniu. Eksportuj kopię konfiguracji przed większymi zmianami.
+
+
+WERSJA 1.1 – POPRAWKI
+- Zmiana samego tekstu kierunku po opuszczeniu skonfigurowanego przystanku; kolejność przystanków na trasie nie jest przełączana.
+- Automatyczne zakończenie kursu po zaliczeniu przystanku końcowego albo opuszczeniu jego strefy GPS.
+- Zapis danych w IndexedDB (większa pojemność niż localStorage), z migracją starszych danych.
+- Limit pojedynczego dodatkowego nagrania zwiększony do 8 MB.
+
+Uwaga: pamięć IndexedDB jest przypisana do adresu witryny i przeglądarki. Po zmianie domeny GitHub Pages lub wyczyszczeniu danych witryny dane mogą wymagać ponownego importu kopii konfiguracji.
+
+ZMIANY W WERSJI 1.1
+- Poprawiono obsługę zmiany kierunku: po opuszczeniu skonfigurowanej strefy zmienia się wyłącznie etykieta kierunku; wybrana trasa i indeks kierunku pozostają bez zmian.
+- Po ręcznym zaliczeniu przystanku zmiany kierunku aplikacja czeka na rzeczywiste opuszczenie jego strefy GPS, a następnie aktualizuje kierunek.
+- Po zaliczeniu ostatniego przystanku kurs kończy się automatycznie i aplikacja wraca do menu. Tak samo dzieje się po opuszczeniu strefy ostatniego przystanku bez ręcznego zaliczenia.
+- Zapis danych przeniesiono do IndexedDB, co usuwa limit pojemności localStorage dla dużej konfiguracji. Starszy zapis localStorage jest migrowany przy uruchomieniu.
+- Pojedynczy dodatkowy plik audio może mieć do 8 MB.
+
+PAMIĘĆ DANYCH
+Dane są przechowywane w pamięci witryny (IndexedDB) na danym urządzeniu i w danej przeglądarce. Nie czyść danych witryny, jeśli chcesz zachować konfigurację. Regularnie eksportuj kopię konfiguracji w ustawieniach administratora.
