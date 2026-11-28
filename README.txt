@@ -1,4 +1,4 @@
-R&G 6000P SIMULATOR – WERSJA 1.3 (WERSJA TESTOWA)
+R&G 6000P SIMULATOR – WERSJA 1.4 (WERSJA TESTOWA)
 MPK TARNÓW – pakiet do publikacji przez HTTPS (np. GitHub Pages)
 
 ZAWARTOŚĆ PAKIETU
@@ -6,7 +6,7 @@ ZAWARTOŚĆ PAKIETU
 - default-config.json – główna konfiguracja przekazana do projektu (19 linii, 368 przystanków i 10 komunikatów dodatkowych)
 - manifest.webmanifest – ustawienia instalacji strony jako aplikacji PWA
 
-ZMIANY W WERSJI 1.3
+ZMIANY W WERSJI 1.4
 - Na ekranie startowym podpis zmieniono na „Twórca: Mateusz Siwy”.
 - Poprawiono mechanizm zmiany kierunku po opuszczeniu przystanku. Aplikacja nie przełącza wariantu trasy ani kolejności przystanków.
 - Zmiana kierunku jest wykonywana na podstawie ID przystanku z bieżącej trasy, a nie tylko nazwy.
@@ -34,7 +34,7 @@ Zapowiedzi nadal korzystają z syntezatora mowy dostępnego w przeglądarce. Ozn
 
 PIERWSZE URUCHOMIENIE I PUBLIKACJA
 1. Rozpakuj całe archiwum ZIP.
-2. Prześlij wszystkie pliki z folderu rg6000p_v13 do głównego katalogu repozytorium GitHub. Pliki index.html i default-config.json muszą leżeć obok siebie.
+2. Prześlij wszystkie pliki z folderu rg6000p_v14 do głównego katalogu repozytorium GitHub. Pliki index.html i default-config.json muszą leżeć obok siebie.
 3. W GitHub wybierz Settings → Pages → Deploy from a branch → main → /(root) → Save.
 4. Otwórz opublikowany adres HTTPS w Chrome na telefonie.
 5. Przy pierwszym uruchomieniu aplikacja pobierze default-config.json i zapisze konfigurację lokalnie w pamięci przeglądarki.
@@ -55,3 +55,10 @@ GPS NA ANDROIDZIE
 
 DANE
 Konfiguracja i zmiany administratora są zapisywane lokalnie w IndexedDB na danym urządzeniu i w danej przeglądarce. Dane nie synchronizują się automatycznie między komputerem a telefonem. Eksportuj kopię konfiguracji przed większymi zmianami.
+
+
+WERSJA 1.4 – poprawka reguł zmiany kierunku:
+- Reguła zmiany kierunku jest dopasowywana zarówno po ID przystanku, jak i po jego nazwie.
+- Przy pierwszym uruchomieniu wersji 1.4 brakujące reguły są uzupełniane z dołączonej konfiguracji wzorcowej (bez nadpisywania poprawnie zapisanych ustawień).
+- Na ekranie kursu wyświetlana jest informacja o przystanku wyzwalającym i kierunku docelowym.
+- Zmiana kierunku po ręcznym zaliczeniu następuje po dwóch odczytach GPS poza strefą poprzedniego przystanku.
