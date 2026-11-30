@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>TTS test</title><body><pre id="out">starting</pre><script>
+(async()=>{const out=document.getElementById('out');const log=(s)=>{out.textContent+='\n'+s;};try{
+await new Promise((res,rej)=>{const s=document.createElement('script');s.src='/vendor/ort/ort.wasm.min.js';s.onload=res;s.onerror=()=>rej(Error('ORT JS load error'));document.head.appendChild(s)});log('ORT JS loaded '+(window.ort?.env?.wasm?'OK':'missing'));
+await new Promise((res,rej)=>{const s=document.createElement('script');s.src='/vendor/phonemize/piper_phonemize.js';s.onload=res;s.onerror=()=>rej(Error('phonemizer JS load error'));document.head.appendChild(s)});log('phonemizer JS loaded '+(typeof window.createPiperPhonemize));
+await new Promise((res,rej)=>{const s=document.createElement('script');s.src='/piper-browser.js';s.onload=res;s.onerror=()=>rej(Error('piper-browser load error'));document.head.appendChild(s)});log('adapter loaded '+(typeof window.Piper));
+const engine=await window.Piper.createEngine('/voice/pl_PL-darkman-medium.onnx','/voice/pl_PL-darkman-medium.onnx.json');log('ONNX model loaded; sampleRate='+engine.sampleRate);
+const pcm=await engine.speak('Następny przystanek, Tarnów.');log('SYNTHESIS OK; samples='+pcm.length+'; seconds='+(pcm.length/engine.sampleRate).toFixed(2));engine.dispose();
+}catch(e){log('ERROR: '+(e?.stack||e));console.error(e)} })();
+</script></body>

@@ -1,9 +1,9 @@
 // Piper TTS browser pipeline for the R&G 6000P Simulator.
-// ONNX Runtime Web and espeak-ng phonemizer are loaded from pinned CDN versions.
+// ONNX Runtime Web and eSpeak-NG phonemizer are bundled locally for GitHub Pages.
 // The Polish voice model itself is shipped locally in ./voice/.
 const PH_CFG = { pad: "_", bos: "^", eos: "$", interspersePad: true, addBos: true, addEos: true };
-const PIPER_ORT_BASE = "https://cdnjs.cloudflare.com/ajax/libs/onnxruntime-web/1.18.0/";
-const PIPER_PHONEMIZER_BASE = "https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/";
+const PIPER_ORT_BASE = "./vendor/ort/";
+const PIPER_PHONEMIZER_BASE = "./vendor/phonemize/";
 ort.env.wasm.wasmPaths = PIPER_ORT_BASE;
 ort.env.wasm.numThreads = 1;
 let phonemizerPromise;
